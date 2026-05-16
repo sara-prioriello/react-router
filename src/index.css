@@ -1,0 +1,10 @@
+@import url('bootstrap');
+@import url('bootstrap-icons');
+
+body {
+  font-family: 'Source Serif 4 Variable', serif;
+}
+
+h1 {
+  font-family: 'Archivo Black', sans-serif;
+}
