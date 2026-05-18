@@ -14,10 +14,10 @@ function App() {
     <>
       <BrowserRouter>
         <Routes>
-          <Route element={<DefaultFunction></DefaultFunction>}>
-            <Route path="/" element={<HomePage></HomePage>}></Route>
-            <Route path="/ChiSiamo" element={<ChiSiamo></ChiSiamo>}></Route>
-            <Route path="/Prodotti" element={<Prodotti></Prodotti>}></Route>
+          <Route element={<DefaultFunction />}>
+            <Route path="/" element={<HomePage />}></Route>
+            <Route path="/ChiSiamo" element={<ChiSiamo />}></Route>
+            <Route path="/Prodotti" element={<Prodotti />}></Route>
           </Route>
         </Routes>
       </BrowserRouter>
