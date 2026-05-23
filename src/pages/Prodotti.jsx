@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react"
+import { Link } from "react-router-dom";
 
 export default function Prodotti() {
 
@@ -34,6 +35,8 @@ export default function Prodotti() {
                                     <img src={product.image} className="card-img-top" alt="..." />
                                     <div className="card-body">
                                         <h5 className="card-title">{product.title}</h5>
+                                        <Link to={`/products/${product.id}`}>View More</Link>
+
                                         <p className="card-text">{product.description}</p>
                                     </div>
                                     <ul className="list-group list-group-flush">
