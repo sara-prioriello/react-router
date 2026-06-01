@@ -5,7 +5,8 @@ import HomePage from './pages/HomePage'
 import Prodotti from './pages/Prodotti'
 import DefaultFunction from './layouts/DefaultLayout'
 import SingleProduct from './pages/SingleProduct'
-
+import { CountProvider } from './contexts/countContext'
+import { BudgetProvider } from './contexts/Budgetcontext'
 
 
 function App() {
@@ -13,16 +14,23 @@ function App() {
 
   return (
     <>
-      <BrowserRouter>
-        <Routes>
-          <Route element={<DefaultFunction />}>
-            <Route path="/" element={<HomePage />}></Route>
-            <Route path="/ChiSiamo" element={<ChiSiamo />}></Route>
-            <Route path="/Prodotti" element={<Prodotti />}></Route>
-            <Route path='/products/:id' element={<SingleProduct />}></Route>
-          </Route>
-        </Routes>
-      </BrowserRouter>
+      <CountProvider>
+        <BudgetProvider>
+          <BrowserRouter>
+            <Routes>
+              <Route element={<DefaultFunction />}>
+                <Route path="/" element={<HomePage />}></Route>
+                <Route path="/ChiSiamo" element={<ChiSiamo />}></Route>
+
+
+                <Route path="/Prodotti" element={<Prodotti />}></Route>
+                <Route path='/products/:id' element={<SingleProduct />}></Route>
+              </Route>
+            </Routes>
+          </BrowserRouter>
+        </BudgetProvider>
+      </CountProvider>
+
 
     </>
   )
