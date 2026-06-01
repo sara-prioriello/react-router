@@ -2,9 +2,11 @@ import { Link, NavLink } from "react-router"
 import HomePage from "../../pages/HomePage"
 import ChiSiamo from "../../pages/ChiSiamo"
 import Prodotti from "../../pages/Prodotti"
+import { BudgetProvider, useBudget } from "../../contexts/Budgetcontext"
 
 export default function AppHeader() {
 
+    const { budgetMode, setBudgetMode } = useBudget(false)
     return (
         <>
 
@@ -22,6 +24,9 @@ export default function AppHeader() {
                                 <Link className="nav-link active" to="/" aria-current="page" href="#">Home</Link>
                                 <Link className="nav-link" to="/ChiSiamo">Chi siamo</Link>
                                 <Link className="nav-link" to="/Prodotti">Prodotti</Link>
+                                <button className="nav-link btn btn-outline-primary" onClick={() => setBudgetMode(!budgetMode)}>
+                                    {budgetMode ? "Disattiva Budget Mode" : "Attiva Budget Mode"}
+                                </button>
                             </div>
                         </div>
                     </div>
